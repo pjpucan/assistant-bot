@@ -1,0 +1,28 @@
+name = "assistant-bot"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[triggers]
+crons = ["* * * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "assistant-bot"
+database_id = "PASTE_YOUR_DATABASE_ID"
+migrations_dir = "migrations"
+
+[vars]
+BOT_NAME = "Assistant"
+MODEL = "claude-haiku-5-5"
+# Limits that keep the test affordable.
+# 20 testers, plus room for you and a helper.
+MAX_USERS = "22"
+DAILY_MESSAGE_LIMIT = "40"
+MONTHLY_BUDGET_USD = "20"
+# Where testers can reach a person. Shown in the privacy notice.
+CONTACT = ""
+
+# Secrets, set with `npx wrangler secret put NAME` (see README.md):
+# TELEGRAM_BOT_TOKEN, TELEGRAM_WEBHOOK_SECRET, ANTHROPIC_API_KEY,
+# DATA_KEY, INVITE_CODE, ADMIN_TELEGRAM_ID
